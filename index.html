@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>СОР: Публичное право — Основы права, 11 класс</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: none;
+    }
+
+    .sticky-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-badge {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-badge strong {
+      color: var(--text);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 16px;
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .timer-box.warning {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .timer-box.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 0 0 8px 0;
+      color: #0f172a;
+      user-select: none;
+      cursor: default;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.35;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 16px 0;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .points-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .rules-list li {
+      margin-bottom: 8px;
+    }
+
+    .privacy-warning {
+      background: var(--warn-soft);
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .privacy-warning strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #78350f;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .code-error {
+      display: none;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .lock-banner {
+      background: var(--danger-soft);
+      border: 1.5px solid #fecaca;
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .lock-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .period-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .period-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background-color 0.15s;
+      min-height: 44px;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--primary);
+    }
+
+    .option-card.selected .option-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .option-text {
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .thesis-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #334155;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .textarea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .paste-alert {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .status-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .result-banner {
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .result-banner h2 {
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .result-banner.pending {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .result-banner.pending h2 {
+      color: var(--primary);
+    }
+
+    .result-banner.error {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+
+    .result-banner.error h2 {
+      color: var(--warn);
+    }
+
+    .score-highlight {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 10px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header" id="stickyHeader">
+    <div class="sticky-inner">
+      <div class="student-badge" id="headerStudentInfo">Ученик</div>
+      <div class="timer-box" id="timerBox">
+        <span>⏱</span>
+        <span id="timerDisplay">25:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="startScreen">
+      <div class="card">
+        <h1 id="examMainTitle">СОР: Публичное право</h1>
+        <p class="subtitle">Основы права • 11 класс (ЕМН) • II четверть</p>
+
+        <div class="privacy-warning">
+          <strong>ВНИМАНИЕ: защита персональных данных</strong>
+          В целях соблюдения Закона РК «О персональных данных и их защите» запрещается вводить фамилию и имя. Укажите только индивидуальный код, присвоенный вам учителем (например: 11А-07).
+        </div>
+
+        <ul class="rules-list">
+          <li><strong>Время выполнения:</strong> 25 минут. Отсчёт начинается сразу после нажатия кнопки «Начать работу».</li>
+          <li><strong>Максимальный балл:</strong> 15 баллов (задания 1, 2, 3 — 9 баллов автоматически; задания 4 и 5 — до 6 баллов проверяет учитель).</li>
+          <li><strong>Самостоятельность:</strong> вставка текста в открытых вопросах заблокирована, а выходы со страницы фиксируются в отчёте учителя.</li>
+          <li><strong>Сдача работы:</strong> после завершения ответы автоматически отправляются в ведомость учителя. Повторное прохождение с одного устройства заблокировано.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div id="deviceLockNotice" class="lock-banner hidden">
+          <strong>Повторное прохождение с этого устройства заблокировано</strong>
+          <span id="deviceLockDetails">Работа по данному варианту уже была сдана ранее.</span>
+        </div>
+
+        <div id="startFormContainer">
+          <div class="form-group">
+            <label for="studentName">Индивидуальный код ученика (без ФИО) *</label>
+            <input type="text" id="studentName" placeholder="Например: 11А-07" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            <div class="code-error" id="codeError">Нельзя вводить фамилию и имя (обнаружен пробел). Укажите только присвоенный код, например: 11А-07.</div>
+          </div>
+          <div class="form-group">
+            <label for="studentClass">Класс *</label>
+            <input type="text" id="studentClass" placeholder="Например: 11А" autocomplete="off" />
+          </div>
+          <button class="btn btn-primary" id="startBtn" disabled>Начать работу</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div class="card" id="cardTask1">
+        <div class="task-header">
+          <h2>Задание 1. Гражданство и способы его приобретения</h2>
+          <span class="points-badge">3 балла</span>
+        </div>
+        <p style="margin-top:0;">
+          Установите соответствие между термином (или понятием) и его определением. Один вариант в списке является лишним.
+        </p>
+        <div id="task1Container"></div>
+      </div>
+
+      <div class="card" id="cardTask2">
+        <div class="task-header">
+          <h2>Задание 2. Кейс по гражданству РК</h2>
+          <span class="points-badge">2 балла</span>
+        </div>
+        <div class="thesis-box">
+          «Ребёнок родился на территории Республики Казахстан в семье граждан иностранного государства, постоянно проживающих в Казахстане. Родители не обращаются за приёмом в гражданство РК, а законы их государства не предоставляют ребёнку гражданство по рождению».
+        </div>
+        <p style="margin-top:0;">
+          Каким образом определяется правовой статус ребёнка в данной ситуации по Закону РК «О гражданстве Республики Казахстан»? Выберите <strong>один</strong> верный ответ.
+        </p>
+        <div id="task2Container"></div>
+      </div>
+
+      <div class="card" id="cardTask3">
+        <div class="task-header">
+          <h2>Задание 3. Квалификация административных правонарушений</h2>
+          <span class="points-badge">4 балла</span>
+        </div>
+        <p style="margin-top:0;">
+          Соотнесите конкретную жизненную ситуацию (административное правонарушение) с наиболее точным видом административного взыскания по КоАП РК. Один вариант является лишним.
+        </p>
+        <div id="task3Container"></div>
+      </div>
+
+      <div class="card" id="cardTask4">
+        <div class="task-header">
+          <h2>Задание 4. Практический кейс по административному праву</h2>
+          <span class="points-badge">3 балла</span>
+        </div>
+        <div class="thesis-box">
+          «16-летний подросток в ночное время (в 00:30) без сопровождения законных представителей находился в компьютерном клубе. Полицейский патруль составил протокол об административном правонарушении. Родители подростка заявили, что к ответственности должен привлекаться только владелец клуба, а их сын не виноват, так как ещё несовершеннолетний».
+        </div>
+        <p>
+          Ответьте на вопросы:<br />
+          1. Правомерны ли доводы родителей о том, что к ответственности должен привлекаться <em>только</em> владелец клуба? Обоснуйте свой ответ.<br />
+          2. Кто именно и к какой ответственности может быть привлечён в данной ситуации по КоАП РК?
+        </p>
+        <textarea id="answerTask4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Введите ваш ответ вручную..."></textarea>
+        <div class="paste-alert" id="pasteAlert4">Вставка текста запрещена. Пожалуйста, сформулируйте и введите ответ самостоятельно.</div>
+        <div class="textarea-footer">
+          <span>Ручной ввод (вставка отключена)</span>
+          <span id="countTask4">0 симв.</span>
+        </div>
+      </div>
+
+      <div class="card" id="cardTask5">
+        <div class="task-header">
+          <h2>Задание 5. Практический кейс по уголовному праву и защите прав</h2>
+          <span class="points-badge">3 балла</span>
+        </div>
+        <div class="thesis-box">
+          «Явившийся к участковому инспектору полиции гражданин С. просил принять заявление на соседа по даче гражданина М., который не только угрожал ему физической расправой, но и нанёс побои. Однако участковый инспектор отказался принять заявление, сказав, что соседи должны жить в мире, посоветовал избегать встреч и направил гражданина С. в социальную службу».
+        </div>
+        <p>
+          Ответьте на вопросы:<br />
+          1. Правомерны ли действия участкового инспектора полиции? Аргументируйте свой ответ.<br />
+          2. Какие органы и должностные лица вправе принять заявление и рассмотреть данное дело по существу?<br />
+          3. Куда гражданин С. может обжаловать незаконный отказ инспектора полиции?
+        </p>
+        <textarea id="answerTask5" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Введите ваш ответ вручную..."></textarea>
+        <div class="paste-alert" id="pasteAlert5">Вставка текста запрещена. Пожалуйста, сформулируйте и введите ответ самостоятельно.</div>
+        <div class="textarea-footer">
+          <span>Ручной ввод (вставка отключена)</span>
+          <span id="countTask5">0 симв.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar" id="completionStatus">Заполните все задания перед завершением работы.</div>
+        <button class="btn btn-primary" id="submitBtn">Завершить работу и отправить учителю</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="result-banner pending" id="resultBanner">
+          <h2 id="resultStatusTitle">Отправка результатов в ведомость учителя...</h2>
+          <p id="resultStatusDesc" style="margin:0 0 8px 0; font-size:14px; color:#334155;">Пожалуйста, не закрывайте страницу пару секунд.</p>
+          <div class="score-highlight" id="autoScoreDisplay">Тестовая часть: 0 из 9 баллов</div>
+          <p style="margin:0; font-size:14px; color:#334155;">
+            Кейсы 4 и 5 (до 6 баллов) проверяются учителем по дескрипторам. Итоговый балл (из 15) выставит учитель после проверки.
+          </p>
+        </div>
+
+        <div id="fallbackBlock" class="hidden">
+          <p style="font-weight:600; color:var(--danger); margin-bottom:10px;">
+            Автоматическая отправка не прошла (возможно, слабый интернет). Скачайте резервный файл отчёта и отправьте его учителю:
+          </p>
+          <button class="btn btn-primary" id="downloadTxtBtn">Скачать резервный отчёт (.txt)</button>
+          <button class="btn btn-secondary" id="retrySendBtn">Повторить отправку в ведомость</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Файл отчёта сохранён</div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzrgycAW--a9l-ePui-CQWX-9zluAVxVTZRlKGCW-CeeIfeba9JUtu8Y2cinauo_Ukd/exec";
+
+    const EXAM_CONFIG = {
+  "title": "Публичное право (Основы права, 11 класс ЕМН)",
+  "variant": "Вариант 1",
+  "subject": "Основы права, 11 класс (ЕМН)",
+  "filePrefix": "SOR_Pravo_11_Publichnoe_v2",
+  "durationMinutes": 25,
+  "autoMaxScore": 9,
+  "totalMaxScore": 15,
+  "task1": {
+    "items": [
+      { "id": "t1_1", "prompt": "1) Гражданство Республики Казахстан", "correctOption": "o1" },
+      { "id": "t1_2", "prompt": "2) Филиация", "correctOption": "o2" },
+      { "id": "t1_3", "prompt": "3) Натурализация (приём в гражданство)", "correctOption": "o3" }
+    ],
+    "options": [
+      { "id": "o1", "text": "Устойчивая политико-правовая связь лица с государством, выражающая совокупность их взаимных прав, обязанностей и ответственности." },
+      { "id": "o2", "text": "Приобретение гражданства по рождению (по принципу «права крови» или «права почвы»)." },
+      { "id": "o3", "text": "Приобретение гражданства иностранцем или лицом без гражданства на основании его ходатайства и решения уполномоченного органа государства при соблюдении условий закона." },
+      { "id": "o4", "text": "Временное разрешение на постоянное проживание (вид на жительство) без приобретения политических прав." }
+    ]
+  },
+  "task2": {
+    "correctOption": "cA",
+    "options": [
+      { "id": "cA", "text": "Ребёнок приобретает гражданство Республики Казахстан по рождению (филиация), чтобы избежать состояния безгражданства." },
+      { "id": "cB", "text": "Ребёнок обязан пройти процедуру натурализации по достижении 18 лет." },
+      { "id": "cC", "text": "Ребёнок признаётся лицом без гражданства (апатридом) до получения разрешения от посольства страны родителей." },
+      { "id": "cD", "text": "Ребёнок автоматически получает двойное гражданство (РК и государства родителей)." }
+    ]
+  },
+  "task3": {
+    "items": [
+      { "id": "t3_1", "prompt": "1) Водитель управлял автомобилем в состоянии алкогольного опьянения, повторно нарушив ПДД.", "correctOption": "p1" },
+      { "id": "t3_2", "prompt": "2) Пассажир совершил поездку в городском автобусе без оплаты проезда (безбилетный проезд).", "correctOption": "p2" },
+      { "id": "t3_3", "prompt": "3) Предприятие осуществляло торговлю без лицензии, получив незаконный доход и используя запрещённый товар.", "correctOption": "p3" },
+      { "id": "t3_4", "prompt": "4) Гражданин в общественном месте выражался нецензурной бранью, нарушая общественный порядок (мелкое хулиганство).", "correctOption": "p4" }
+    ],
+    "options": [
+      { "id": "p1", "text": "Лишение специального права (права управления транспортным средством) и административный арест (либо штраф с лишением прав)." },
+      { "id": "p2", "text": "Административный штраф." },
+      { "id": "p3", "text": "Административный штраф с конфискацией предмета/товара и (или) незаконно полученных доходов." },
+      { "id": "p4", "text": "Административный штраф или административный арест (общественные работы)." },
+      { "id": "p5", "text": "Лишение свободы на срок до 3 лет в исправительном учреждении." }
+    ]
+  }
+};
+
+    const LOCK_KEY = "sor_submitted_" + EXAM_CONFIG.filePrefix;
+
+    const state = {
+      started: false,
+      finished: false,
+      startTime: null,
+      endTime: null,
+      totalSeconds: EXAM_CONFIG.durationMinutes * 60,
+      remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+      timerInterval: null,
+      tabSwitches: 0,
+      hiddenStartTime: null,
+      totalHiddenMs: 0,
+      pasteAttempts4: 0,
+      pasteAttempts5: 0,
+      answers: {
+        task1: { t1_1: null, t1_2: null, t1_3: null },
+        task2: null,
+        task3: { t3_1: null, t3_2: null, t3_3: null, t3_4: null },
+        task4: "",
+        task5: ""
+      },
+      reportText: "",
+      fileName: "",
+      lastPayload: null
+    };
+
+    function checkDeviceLock() {
+      try {
+        const savedRaw = localStorage.getItem(LOCK_KEY);
+        if (!savedRaw) {
+          document.getElementById("deviceLockNotice").classList.add("hidden");
+          document.getElementById("startFormContainer").classList.remove("hidden");
+          return false;
+        }
+        const info = JSON.parse(savedRaw);
+        document.getElementById("deviceLockDetails").textContent =
+          "С этого устройства работа по данному варианту уже сдана: код " +
+          (info.name || "ученик") + " (" + (info.cls || "") + "), время сдачи: " + (info.time || "") + ".";
+        document.getElementById("deviceLockNotice").classList.remove("hidden");
+        document.getElementById("startFormContainer").classList.add("hidden");
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    (function setupTeacherUnlock() {
+      const titleEl = document.getElementById("examMainTitle");
+      let clickTimes = [];
+
+      function triggerUnlockPrompt() {
+        if (!localStorage.getItem(LOCK_KEY)) return;
+        const code = prompt("Режим учителя: введите код сброса блокировки устройства:");
+        if (code && code.trim() === "2026") {
+          localStorage.removeItem(LOCK_KEY);
+          checkDeviceLock();
+          showToast("Блокировка устройства снята");
+        }
+      }
+
+      titleEl.addEventListener("click", () => {
+        const now = Date.now();
+        clickTimes.push(now);
+        clickTimes = clickTimes.filter((t) => now - t < 1200);
+        if (clickTimes.length >= 3) {
+          clickTimes = [];
+          triggerUnlockPrompt();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "l") {
+          e.preventDefault();
+          triggerUnlockPrompt();
+        }
+      });
+    })();
+
+    function shuffleWithoutPatterns(arr) {
+      const n = arr.length;
+      if (n <= 1) return [...arr];
+
+      const indexed = arr.map((item, idx) => ({ item, origIdx: idx }));
+
+      function hasBadPattern(list) {
+        let allOriginal = true;
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].origIdx !== i) {
+            allOriginal = false;
+            break;
+          }
+        }
+        if (allOriginal) return true;
+
+        let ascendingStreak = 1;
+        let descendingStreak = 1;
+        for (let i = 1; i < list.length; i++) {
+          if (list[i].origIdx === list[i - 1].origIdx + 1) {
+            ascendingStreak++;
+            if (ascendingStreak >= 3) return true;
+          } else {
+            ascendingStreak = 1;
+          }
+
+          if (list[i].origIdx === list[i - 1].origIdx - 1) {
+            descendingStreak++;
+            if (descendingStreak >= 3) return true;
+          } else {
+            descendingStreak = 1;
+          }
+        }
+        return false;
+      }
+
+      let attempt = 0;
+      let candidate = [...indexed];
+      do {
+        candidate = [...indexed];
+        for (let i = candidate.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidate[i], candidate[j]] = [candidate[j], candidate[i]];
+        }
+        attempt++;
+      } while (hasBadPattern(candidate) && attempt < 40);
+
+      return candidate.map((x) => x.item);
+    }
+
+    const nameInput = document.getElementById("studentName");
+    const classInput = document.getElementById("studentClass");
+    const codeError = document.getElementById("codeError");
+    const startBtn = document.getElementById("startBtn");
+
+    function validateStartInputs() {
+      const val = nameInput.value.trim();
+      const hasSpace = /\s/.test(val);
+      codeError.style.display = hasSpace ? "block" : "none";
+      const valid = val.length >= 2 && !hasSpace && classInput.value.trim().length >= 1;
+      startBtn.disabled = !valid;
+    }
+
+    nameInput.addEventListener("input", validateStartInputs);
+    classInput.addEventListener("input", validateStartInputs);
+    checkDeviceLock();
+
+    function renderMatchingTask(containerId, taskKey, configObj) {
+      const container = document.getElementById(containerId);
+      const shuffledOptions = shuffleWithoutPatterns(configObj.options);
+      container.innerHTML = "";
+
+      configObj.items.forEach((item) => {
+        const block = document.createElement("div");
+        block.className = "period-block";
+
+        const title = document.createElement("div");
+        title.className = "period-title";
+        title.textContent = item.prompt;
+        block.appendChild(title);
+
+        const list = document.createElement("div");
+        list.className = "option-list";
+
+        shuffledOptions.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-card";
+          btn.innerHTML = '<span class="option-radio"></span><span class="option-text">' + opt.text + '</span>';
+          btn.addEventListener("click", () => {
+            state.answers[taskKey][item.id] = opt.id;
+            list.querySelectorAll(".option-card").forEach((el) => el.classList.remove("selected"));
+            btn.classList.add("selected");
+            updateCompletionStatus();
+          });
+          list.appendChild(btn);
+        });
+
+        block.appendChild(list);
+        container.appendChild(block);
+      });
+    }
+
+    function renderSingleChoiceTask2() {
+      const container = document.getElementById("task2Container");
+      const shuffledOptions = shuffleWithoutPatterns(EXAM_CONFIG.task2.options);
+      container.innerHTML = "";
+
+      const list = document.createElement("div");
+      list.className = "option-list";
+      shuffledOptions.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+        btn.innerHTML = '<span class="option-radio"></span><span class="option-text">' + opt.text + '</span>';
+        btn.addEventListener("click", () => {
+          state.answers.task2 = opt.id;
+          list.querySelectorAll(".option-card").forEach((el) => el.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateCompletionStatus();
+        });
+        list.appendChild(btn);
+      });
+      container.appendChild(list);
+    }
+
+    function setupProtectedTextarea(textareaId, alertId, countId, taskKey, pasteCounterKey) {
+      const el = document.getElementById(textareaId);
+      const alertBox = document.getElementById(alertId);
+      const countBox = document.getElementById(countId);
+      let lastValidValue = "";
+      let isComposing = false;
+
+      function showPasteAlert() {
+        state[pasteCounterKey] += 1;
+        alertBox.style.display = "block";
+        clearTimeout(el._alertTimeout);
+        el._alertTimeout = setTimeout(() => {
+          alertBox.style.display = "none";
+        }, 4000);
+      }
+
+      el.addEventListener("compositionstart", () => {
+        isComposing = true;
+      });
+
+      el.addEventListener("compositionend", () => {
+        isComposing = false;
+        const diff = el.value.length - lastValidValue.length;
+        if (diff > 18) {
+          el.value = lastValidValue;
+          showPasteAlert();
+        } else {
+          lastValidValue = el.value;
+          state.answers[taskKey] = el.value;
+          countBox.textContent = el.value.length + " симв.";
+          updateCompletionStatus();
+        }
+      });
+
+      el.addEventListener("beforeinput", (e) => {
+        const blockedTypes = [
+          "insertFromPaste",
+          "insertFromPasteAsQuotation",
+          "insertFromDrop",
+          "insertFromYank"
+        ];
+        if (blockedTypes.includes(e.inputType)) {
+          e.preventDefault();
+          showPasteAlert();
+          return;
+        }
+        if (e.data && e.data.length > 3 && !isComposing) {
+          e.preventDefault();
+          showPasteAlert();
+        }
+      });
+
+      el.addEventListener("paste", (e) => {
+        e.preventDefault();
+        showPasteAlert();
+      });
+
+      el.addEventListener("drop", (e) => {
+        e.preventDefault();
+        showPasteAlert();
+      });
+
+      el.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      el.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "v" || e.key.toLowerCase() === "y")) {
+          e.preventDefault();
+          showPasteAlert();
+        }
+      });
+
+      el.addEventListener("input", () => {
+        if (isComposing) return;
+        const addedChars = el.value.length - lastValidValue.length;
+        if (addedChars > 3) {
+          el.value = lastValidValue;
+          showPasteAlert();
+          return;
+        }
+        lastValidValue = el.value;
+        state.answers[taskKey] = el.value;
+        countBox.textContent = el.value.length + " симв.";
+        updateCompletionStatus();
+      });
+    }
+
+    function updateCompletionStatus() {
+      const incomplete = [];
+
+      const t1Complete = EXAM_CONFIG.task1.items.every((it) => state.answers.task1[it.id]);
+      if (!t1Complete) incomplete.push("№1");
+
+      if (!state.answers.task2) incomplete.push("№2");
+
+      const t3Complete = EXAM_CONFIG.task3.items.every((it) => state.answers.task3[it.id]);
+      if (!t3Complete) incomplete.push("№3");
+
+      if (state.answers.task4.trim().length < 5) incomplete.push("№4");
+
+      if (state.answers.task5.trim().length < 5) incomplete.push("№5");
+
+      const statusEl = document.getElementById("completionStatus");
+      if (incomplete.length === 0) {
+        statusEl.innerHTML = '<strong style="color:var(--success);">Все задания заполнены.</strong> Вы можете перепроверить ответы или завершить работу.';
+      } else {
+        statusEl.textContent = "Не заполнены полностью: " + incomplete.join(", ") + ". Вы можете вернуться к ним до завершения работы.";
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const box = document.getElementById("timerBox");
+      display.textContent = formatTime(state.remainingSeconds);
+
+      box.classList.remove("warning", "danger");
+      if (state.remainingSeconds <= 60) {
+        box.classList.add("danger");
+      } else if (state.remainingSeconds <= 300) {
+        box.classList.add("warning");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!state.started || state.finished) return;
+      if (document.hidden) {
+        state.tabSwitches += 1;
+        state.hiddenStartTime = Date.now();
+      } else if (state.hiddenStartTime) {
+        state.totalHiddenMs += Date.now() - state.hiddenStartTime;
+        state.hiddenStartTime = null;
+      }
+    });
+
+    startBtn.addEventListener("click", () => {
+      if (checkDeviceLock()) return;
+
+      const name = nameInput.value.trim();
+      const cls = classInput.value.trim();
+      if (!name || /\s/.test(name) || !cls) return;
+
+      state.started = true;
+      state.startTime = new Date();
+
+      document.getElementById("headerStudentInfo").innerHTML = "Код: <strong>" + name + "</strong> • " + cls;
+      document.getElementById("stickyHeader").style.display = "block";
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      renderMatchingTask("task1Container", "task1", EXAM_CONFIG.task1);
+      renderSingleChoiceTask2();
+      renderMatchingTask("task3Container", "task3", EXAM_CONFIG.task3);
+      setupProtectedTextarea("answerTask4", "pasteAlert4", "countTask4", "task4", "pasteAttempts4");
+      setupProtectedTextarea("answerTask5", "pasteAlert5", "countTask5", "task5", "pasteAttempts5");
+      updateCompletionStatus();
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds -= 1;
+        updateTimerUI();
+        if (state.remainingSeconds <= 0) {
+          finishExam(true);
+        }
+      }, 1000);
+    });
+
+    function findTextById(arr, id) {
+      if (!id) return "не выбрано";
+      const found = arr.find((x) => x.id === id);
+      return found ? found.text : "не выбрано";
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const banner = document.getElementById("resultBanner");
+      const statusTitle = document.getElementById("resultStatusTitle");
+      const statusDesc = document.getElementById("resultStatusDesc");
+      const fallbackBlock = document.getElementById("fallbackBlock");
+
+      banner.className = "result-banner pending";
+      statusTitle.textContent = "Отправка результатов в ведомость учителя...";
+      statusDesc.textContent = "Пожалуйста, подождите 2–3 секунды...";
+      fallbackBlock.classList.add("hidden");
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const result = await response.json();
+        if (result && result.status === "ok") {
+          banner.className = "result-banner";
+          statusTitle.textContent = "Работа принята и записана в ведомость";
+          statusDesc.textContent = "Ваши ответы успешно переданы учителю. Страницу можно закрыть.";
+          fallbackBlock.classList.add("hidden");
+        } else {
+          throw new Error((result && result.message) || "Ошибка ответа сервера");
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        banner.className = "result-banner error";
+        statusTitle.textContent = "Не удалось отправить автоматически";
+        statusDesc.textContent = "Проверьте подключение к интернету или передайте учителю резервный файл.";
+        fallbackBlock.classList.remove("hidden");
+      }
+    }
+
+    function finishExam(autoTimeout) {
+      if (state.finished) return;
+      state.finished = true;
+      clearInterval(state.timerInterval);
+      state.endTime = new Date();
+
+      if (state.hiddenStartTime) {
+        state.totalHiddenMs += Date.now() - state.hiddenStartTime;
+        state.hiddenStartTime = null;
+      }
+
+      let score1 = 0;
+      const t1Lines = EXAM_CONFIG.task1.items.map((it) => {
+        const chosen = state.answers.task1[it.id];
+        const ok = chosen === it.correctOption;
+        if (ok) score1 += 1;
+        return "  " + it.prompt + " → " + findTextById(EXAM_CONFIG.task1.options, chosen) + " [" + (ok ? "верно, 1 б." : "неверно, 0 б.") + "]";
+      });
+
+      const score2 = (state.answers.task2 === EXAM_CONFIG.task2.correctOption) ? 2 : 0;
+      const t2Line = "  Выбор: " + findTextById(EXAM_CONFIG.task2.options, state.answers.task2) + " [" + (score2 > 0 ? "верно, 2 б." : "неверно, 0 б.") + "]";
+
+      let score3 = 0;
+      const t3Lines = EXAM_CONFIG.task3.items.map((it) => {
+        const chosen = state.answers.task3[it.id];
+        const ok = chosen === it.correctOption;
+        if (ok) score3 += 1;
+        return "  " + it.prompt + " → " + findTextById(EXAM_CONFIG.task3.options, chosen) + " [" + (ok ? "верно, 1 б." : "неверно, 0 б.") + "]";
+      });
+
+      const autoScore = score1 + score2 + score3;
+
+      const spentSec = Math.max(1, Math.round((state.endTime - state.startTime) / 1000));
+      const spentMin = Math.floor(spentSec / 60);
+      const spentRemSec = spentSec % 60;
+      const spentFormatted = spentMin + " мин " + spentRemSec + " с";
+      const hiddenSec = Math.round(state.totalHiddenMs / 1000);
+      const totalPasteAttempts = state.pasteAttempts4 + state.pasteAttempts5;
+
+      const studentCode = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+      const dateStr = state.endTime.toLocaleDateString("ru-RU");
+      const startStr = state.startTime.toLocaleTimeString("ru-RU");
+      const endStr = state.endTime.toLocaleTimeString("ru-RU");
+
+      try {
+        localStorage.setItem(LOCK_KEY, JSON.stringify({
+          name: studentCode,
+          cls: studentClass,
+          time: dateStr + " " + endStr
+        }));
+      } catch (e) {}
+
+      const ans4 = state.answers.task4.trim() || "(ответ не дан)";
+      const ans5 = state.answers.task5.trim() || "(ответ не дан)";
+
+      const detailsSummary = [
+        "Задание 1 (" + score1 + "/3):",
+        ...t1Lines,
+        "",
+        "Задание 2 (" + score2 + "/2):",
+        t2Line,
+        "",
+        "Задание 3 (" + score3 + "/4):",
+        ...t3Lines
+      ].join("\n");
+
+      const reportLines = [
+        "ОТЧЁТ О ВЫПОЛНЕНИИ СУММАТИВНОГО ОЦЕНИВАНИЯ (СОР)",
+        EXAM_CONFIG.subject,
+        "Тема: " + EXAM_CONFIG.title + " (" + EXAM_CONFIG.variant + ")",
+        "============================================================",
+        "",
+        "1. СВЕДЕНИЯ (ОБЕЗЛИЧЕННЫЕ)",
+        "Код ученика: " + studentCode,
+        "Класс: " + studentClass,
+        "Дата сдачи: " + dateStr,
+        "Время начала: " + startStr + " | Время сдачи: " + endStr,
+        "Затраченное время: " + spentFormatted + " (лимит — " + EXAM_CONFIG.durationMinutes + " мин)",
+        "Способ завершения: " + (autoTimeout ? "время вышло (автоматически)" : "ученик нажал «Завершить работу»"),
+        "",
+        "2. КОНТРОЛЬ САМОСТОЯТЕЛЬНОСТИ",
+        "Выходы со страницы: " + state.tabSwitches,
+        "Общее время отсутствия: " + hiddenSec + " с",
+        "Попытки вставки текста: " + totalPasteAttempts + " (задание 4 — " + state.pasteAttempts4 + ", задание 5 — " + state.pasteAttempts5 + ")",
+        "",
+        "3. ТЕСТОВАЯ ЧАСТЬ: " + autoScore + " из " + EXAM_CONFIG.autoMaxScore + " баллов",
+        detailsSummary,
+        "",
+        "4. ОТКРЫТАЯ ЧАСТЬ (проверяет учитель, до 6 баллов)",
+        "Задание 4 (кейс, макс. 3 балла):",
+        ans4,
+        "",
+        "Задание 5 (кейс, макс. 3 балла):",
+        ans5,
+        "",
+        "============================================================",
+        "ИТОГО: ___ / " + EXAM_CONFIG.totalMaxScore
+      ];
+
+      state.reportText = reportLines.join("\n");
+      const safeName = studentCode.replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_");
+      const safeClass = studentClass.replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_");
+      state.fileName = EXAM_CONFIG.filePrefix + "_" + safeName + "_" + safeClass + ".txt";
+
+      state.lastPayload = {
+        title: EXAM_CONFIG.title,
+        variant: EXAM_CONFIG.variant,
+        studentCode: studentCode,
+        studentName: studentCode,
+        studentClass: studentClass,
+        spentTime: spentFormatted + (autoTimeout ? " (таймер)" : ""),
+        tabSwitches: state.tabSwitches,
+        hiddenSec: hiddenSec,
+        pasteCountRaw: totalPasteAttempts,
+        pasteAttempts: totalPasteAttempts + " (№4: " + state.pasteAttempts4 + ", №5: " + state.pasteAttempts5 + ")",
+        autoScore: autoScore,
+        score1: score1,
+        score2: score2,
+        score4: score3,
+        ans3: ans4,
+        ans5: ans5,
+        details: detailsSummary
+      };
+
+      document.getElementById("autoScoreDisplay").textContent = "Тестовая часть: " + autoScore + " из " + EXAM_CONFIG.autoMaxScore + " баллов";
+      document.getElementById("stickyHeader").style.display = "none";
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      sendToGoogleSheet(state.lastPayload);
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      finishExam(false);
+    });
+
+    document.getElementById("retrySendBtn").addEventListener("click", () => {
+      if (state.lastPayload) {
+        sendToGoogleSheet(state.lastPayload);
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.style.display = "none";
+      }, 3000);
+    }
+
+    document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+      const blob = new Blob([state.reportText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = state.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Резервный отчёт сохранён");
+    });
+  </script>
+</body>
+</html>
