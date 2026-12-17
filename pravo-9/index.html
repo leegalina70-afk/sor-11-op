@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Права и обязанности · СОР по основам права</title>
+<style>
+:root{font:17px/1.5 system-ui,sans-serif;color:#203335;background:#f5f4ed;--ink:#163f40;--muted:#526869;--gold:#b47338}*{box-sizing:border-box}body{margin:0}header,main{max-width:800px;margin:auto;padding:20px clamp(16px,4vw,36px)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccfc3;color:var(--ink);font-weight:650}header span:last-child{font-weight:450}main{padding-bottom:80px}h1,h2{font-family:Georgia,serif;line-height:1.14;color:var(--ink);font-weight:500}h1{font-size:clamp(36px,6vw,58px);margin:28px 0 8px}h2{font-size:30px;margin:8px 0 20px}p{margin:10px 0}section,.panel{margin:18px 0;padding:clamp(18px,4vw,32px);border:1px solid #d4d8cc;border-radius:12px;background:#fffefa}label{display:block}input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid #849791;border-radius:6px;background:white;font:inherit;margin:6px 0;color:inherit}textarea{min-height:154px;resize:vertical}input[type=radio]{accent-color:var(--ink);width:19px;height:19px;flex-shrink:0}button{border:1px solid #68827c;border-radius:7px;padding:11px 16px;background:white;color:var(--ink);font:inherit;cursor:pointer}button.primary{background:var(--ink);color:white}button:disabled{opacity:.6;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b7792c;outline-offset:2px}small,.meta{color:var(--muted);font-size:.92rem}.bar{position:sticky;top:0;background:#f5f4ed;padding:8px 0;z-index:1;border-bottom:1px solid #ccd0c6}.bar div,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bar strong{font-variant-numeric:tabular-nums}.case{border-left:3px solid var(--gold);padding:10px 16px;background:#f7f1e7;margin:14px 0}.actions{margin-top:14px;justify-content:flex-start}.choice{display:flex;align-items:center;gap:8px;padding:9px;border-radius:5px;border:1px solid #d9ded3;margin-top:5px}.choice:has(:checked){background:#e9f2ec;border-color:#48796b}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:600;padding:0}summary{cursor:pointer;color:var(--ink);font-weight:600}details{margin:22px 0}.status{color:#68441e;font-weight:550}.notice{background:#fbf3dd;padding:10px 14px;border-radius:6px}code{overflow-wrap:anywhere}nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}nav a{color:var(--ink);padding:7px 10px;border:1px solid #aab6ab;border-radius:6px;text-decoration:none}section[id^=task]{scroll-margin-top:110px}[hidden]{display:none!important}@media(max-width:480px){header{font-size:15px}.bar{font-size:15px}button{min-height:44px}main{padding-left:12px;padding-right:12px}section{padding:16px}} 
+</style></head><body><header><span>Основы права</span><span>9 класс · СОР</span></header><main>
+<div id="welcome"><h1>Права и обязанности</h1><p class="meta">6 заданий · 25 минут · 19 баллов</p>
+<section><h2>Вход в работу</h2><p>Введите код учителя. Отсчёт начнётся при первом входе. По этому же коду можно продолжить работу на этом устройстве.</p>
+<form id="login"><label for="code">Индивидуальный код</label><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXX" required maxlength="20"><div class="actions"><button class="primary" id="start">Начать или продолжить</button></div></form>
+<p class="status" id="entrymsg" role="status"></p></section>
+<details class="panel"><summary>Проверить ввод на этом устройстве</summary><p>Наберите фразу и попробуйте вставить скопированный текст. Это пробное поле. Счётчик виден только здесь.</p><label for="trial">Пробный ответ</label><textarea id="trial"></textarea><p id="trialstat" aria-live="polite">Заблокировано вставок: 0</p></details></div>
+<div id="exam" hidden><div class="bar"><div><b id="variant"></b><strong id="clock"></strong></div><small id="sync" role="status"></small></div>
+<nav id="nav" aria-label="К заданиям"></nav><p>В № 4–6 отвечайте своими словами. Можно писать короткими фразами. Вставка и перенос готового текста заблокированы, попытки фиксируются по каждому полю.</p><div id="tasks"></div>
+<section><b id="progress"></b><p id="violations"></p><div class="actions"><button class="primary" id="submit">Завершить работу</button><button id="retry">Проверить сохранение</button><button class="backup" hidden>Скачать резервную копию</button></div><p id="actionmsg" role="status"></p></section></div>
+<section id="done" hidden><h2 id="result"></h2><p id="receipt"></p><p id="resultnote"></p><button class="backup" hidden>Скачать резервную копию</button><button id="exit">К экрану входа</button></section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const endpoint=new URLSearchParams(location.hash.slice(1)).get('server')||'';
+const configured=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint);
+const scope='sor9:v1:'+endpoint+':';
+const storage={
+ get(k){try{return JSON.parse(localStorage.getItem(scope+k));}catch{return null;}},
+ put(k,v){try{localStorage.setItem(scope+k,JSON.stringify(v));return true;}catch{return false;}},
+ del(k){try{localStorage.removeItem(scope+k);}catch{}}
+};
+function uuid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');}
+let current=null,sessionCode='',device='',sending=false,ticker,editing=false,lastSync=0,offset=0;
+function protect(el,onBlock){
+  let previous=null,typedValue=el.value,selected=[el.selectionStart,el.selectionEnd];
+  const pasted=t=>['insertFromPaste','insertFromPasteAsQuotation','insertFromDrop','insertFromYank'].includes(t);
+  function reject(e){
+    if(e.cancelable)e.preventDefault();
+    const now=performance.now();
+    const group=(e.type==='drop'||e.inputType==='insertFromDrop')?'drop':'paste';
+    // Some engines emit paste → beforeinput → input for one user gesture.
+    if(!previous||previous.group!==group||previous.seen.has(e.type)||now-previous.time>500){
+      previous={group,seen:new Set(),time:now};onBlock();
+    }
+    previous.seen.add(e.type);
+  }
+  for(const type of ['paste','drop'])el.addEventListener(type,reject);
+  el.addEventListener('beforeinput',e=>{
+    if(pasted(e.inputType)){selected=[el.selectionStart,el.selectionEnd];reject(e);}
+    else {previous=null;typedValue=el.value;}
+  });
+  el.addEventListener('input',e=>{
+    if(pasted(e.inputType)){
+      reject(e);el.value=typedValue;el.setSelectionRange(...selected);e.stopImmediatePropagation();
+    }else{typedValue=el.value;selected=[el.selectionStart,el.selectionEnd];previous=null;}
+  });
+}
+let trialCount=0;
+protect($('trial'),()=>{$('trialstat').textContent='Вставка заблокирована. Заблокировано вставок: '+(++trialCount);});
+if(!configured)$('entrymsg').textContent='Для входа откройте полную ссылку учителя. Пробное поле ниже доступно сейчас.';
+function element(tag,text,cls){
+ const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;
+}
+async function api(body){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',body:JSON.stringify({...body,code:sessionCode,device}),signal:controller.signal});
+    if(!response.ok)throw Error('Сервер временно недоступен.');
+    const res=await response.json();
+    if(res.error)throw Error(res.error);
+    if(!res.status)throw Error('Сервер вернул неожиданный ответ.');
+    offset=res.now-Date.now();return res;
+  }finally{clearTimeout(timeout);}
+}
+function persist(){return storage.put('draft:'+sessionCode,current);}
+function showBackups(show){document.querySelectorAll('.backup').forEach(b=>b.hidden=!show);}
+function mark(){
+ current.dirty=true;current.edits++;
+ const local=persist();$('sync').textContent=local?'Изменения на устройстве · ожидают отправки':'Локальное хранение недоступно · оставьте страницу открытой';
+ updateProgress();
+}
+function updateProgress(){
+ let n=0;current.tasks.forEach((q,i)=>{
+ const complete=q.rows?q.rows.every(r=>current.answers[r.id]):(current.answers['q'+(i+1)]||'').trim();
+ if(complete)n++;
+ });
+ $('progress').textContent='Заполнено заданий: '+n+' из 6';
+ $('violations').textContent='Заблокировано вставок: '+current.counts.reduce((a,b)=>a+b,0);
+}
+function render(){
+ $('welcome').hidden=true;$('done').hidden=true;$('exam').hidden=false;
+ $('tasks').replaceChildren();$('nav').replaceChildren();
+ $('variant').textContent='Вариант '+current.variant;
+ current.tasks.forEach((q,i)=>{
+   const number=i+1,section=element('section');section.id='task'+number;
+   const a=element('a','№ '+number);a.href='#task'+number;
+   // Keep the deployment fragment intact when navigating between tasks.
+   a.onclick=e=>{e.preventDefault();section.scrollIntoView({block:'start'});};
+   $('nav').append(a);section.append(element('small','Задание '+number+' · '+q.points+' б.'),element('h2',q.title));
+   if(q.rows){
+     for(const r of q.rows){
+       const f=element('fieldset');f.append(element('legend',r.text));
+       for(const option of r.options){
+         const label=element('label',undefined,'choice'),radio=element('input');radio.type='radio';radio.name=r.id;radio.checked=current.answers[r.id]===option;
+         radio.onchange=()=>{current.answers[r.id]=option;mark();};label.append(radio,document.createTextNode(option));f.append(label);
+       }section.append(f);
+     }
+   }else{
+     const id='q'+number,area=element('textarea'),label=element('label',q.question),notice=element('small');
+     section.append(element('p',q.caseText,'case'));label.htmlFor=id;area.id=id;area.maxLength=5000;area.value=current.answers[id]||'';
+     notice.setAttribute('aria-live','polite');notice.textContent='Заблокировано вставок: '+current.counts[i-3];
+     protect(area,()=>{current.counts[i-3]++;notice.textContent='Вставка заблокирована. Всего в этом поле: '+current.counts[i-3];mark();});
+     area.oninput=()=>{current.answers[id]=area.value;mark();};section.append(label,area,notice);
+   }
+   $('tasks').append(section);
+ });
+ editing=true;updateProgress();clearInterval(ticker);ticker=setInterval(tick,1000);tick();
+}
+function blockEditor(){editing=false;document.querySelectorAll('#tasks input,#tasks textarea').forEach(e=>e.disabled=true);$('submit').disabled=true;}
+function completed(res){
+ const late=res.status==='Время истекло',keep=late&&Boolean(current?.dirty||current?.pending);
+ clearInterval(ticker);$('welcome').hidden=true;$('exam').hidden=true;$('done').hidden=false;
+ $('result').textContent=late?'Время завершено':'Работа принята';
+ $('receipt').textContent='Квитанция: '+res.receipt;
+ $('resultnote').textContent=keep?'Учтены ответы, полученные сервером до окончания времени. Скачайте локальную копию для сверки с учителем.':'Ответы зафиксированы. Итог из 19 баллов выставит учитель.';
+ showBackups(keep);if(!keep)storage.del('draft:'+sessionCode);editing=false;
+}
+function conflict(){
+ blockEditor();current.conflict=true;persist();showBackups(true);
+ $('sync').textContent='Есть более свежая версия на сервере.';
+ $('actionmsg').textContent='Скачайте эту копию. Нажмите «Проверить сохранение», чтобы открыть актуальную версию.';
+}
+async function send(){
+ if(!current||sending||current.conflict||(!current.dirty&&!current.finishing&&!current.pending&&!current.expired))return;
+ sending=true;
+ try{
+   if(!current.pending){
+     current.pending={id:uuid(),base:current.version,action:current.finishing||current.expired?'finish':'save',answers:{...current.answers},counts:[...current.counts],edits:current.edits};
+     persist();
+   }
+   const request=current.pending,res=await api(request);lastSync=Date.now();
+   if(res.status!=='В работе'){completed(res);return;}
+   if(res.conflict){conflict();return;}
+   current.version=res.version;current.dirty=current.edits!==request.edits;current.pending=null;persist();
+   $('sync').textContent=current.dirty?'Изменения ожидают отправки':'Сохранено на сервере в '+new Date().toLocaleTimeString('ru-RU');
+ }catch(err){
+   $('sync').textContent='Подтверждения сервера нет. Ответы сохраняются на устройстве.';showBackups(true);
+   $('actionmsg').textContent='Повторим отправку автоматически. '+err.message;
+ }finally{sending=false;}
+}
+function tick(){
+ if(!current||$('exam').hidden)return;
+ const seconds=Math.max(0,Math.ceil((current.deadline-Date.now()-offset)/1000));
+ $('clock').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ if(!seconds&&!current.expired){current.expired=true;blockEditor();persist();$('actionmsg').textContent='Время истекло. Запрашиваем квитанцию.';}
+ if(!sending && Date.now()-lastSync>(current.finishing||current.expired?2500:10000)){lastSync=Date.now();send();}
+}
+function applyStart(res,local){
+ if(res.status!=='В работе'){current=local;completed(res);return;}
+ if(local && (local.dirty||local.pending||local.finishing)){
+   current=local;current.deadline=res.deadline;
+   if(current.pending&&res.lastId===current.pending.id){
+     current.dirty=current.edits!==current.pending.edits;current.pending=null;current.version=res.version;
+   }
+   if(current.version!==res.version)current.conflict=true;
+ }else{
+   current={variant:res.variant,tasks:res.tasks,answers:res.snapshot.answers,counts:res.snapshot.counts,deadline:res.deadline,version:res.version,edits:0,dirty:false,pending:null};
+ }
+ persist();render();
+ if(current.conflict)conflict();
+ else if(current.finishing||current.expired)blockEditor();
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault();if(!configured){$('entrymsg').textContent='Используйте полную ссылку учителя с адресом сервера.';return;}
+ sessionCode=$('code').value.trim().toUpperCase();
+ if(!/^[A-F0-9]{8}-[A-F0-9]{4}$/.test(sessionCode)){$('entrymsg').textContent='Проверьте код. Формат: XXXXXXXX-XXXX.';return;}
+ device=storage.get('device:'+sessionCode)||uuid();
+ if(!storage.put('device:'+sessionCode,device)){$('entrymsg').textContent='Для восстановления попытки разрешите хранилище сайта в браузере и повторите вход.';return;}
+ const local=storage.get('draft:'+sessionCode);$('start').disabled=true;$('entrymsg').textContent='Подключение…';
+ try{const res=await api({action:'start'});applyStart(res,local);$('sync').textContent=current?.dirty?'Локальные изменения ожидают отправки':'Соединение с ведомостью установлено';}
+ catch(err){
+   $('entrymsg').textContent='Войти не удалось. '+err.message;
+   if(local?.tasks && (err.name==='TypeError'||err.name==='AbortError') && confirm('Продолжить с сохранённой на этом устройстве копией?')){
+     current=local;render();if(current.finishing||current.expired||current.conflict)blockEditor();$('sync').textContent='Локальный черновик · нет подтверждения сервера';showBackups(true);
+   }
+ }finally{$('start').disabled=false;}
+};
+$('submit').onclick=()=>{
+ if(!editing)return;
+ const missing=current.tasks.flatMap((q,i)=>(q.rows?q.rows.some(r=>!current.answers[r.id]):!(current.answers['q'+(i+1)]||'').trim())?[i+1]:[]);
+ if(!confirm((missing.length?'Остались незаполненные задания: '+missing.join(', ')+'. ':'')+'Завершить работу и передать ответы учителю?'))return;
+ current.finishing=true;persist();blockEditor();$('actionmsg').textContent='Ожидаем квитанцию о приёме.';send();
+};
+$('retry').onclick=async()=>{
+ if(current.conflict){
+   if(!confirm('Открыть серверную версию? Сначала скачайте локальную копию, если хотите её сохранить.'))return;
+   try{const res=await api({action:'start'});$('submit').disabled=false;applyStart(res,null);$('actionmsg').textContent='Открыта серверная версия.';}catch(e){$('actionmsg').textContent=e.message;}return;
+ }
+ if(!current.pending&&!current.dirty&&!current.finishing)current.dirty=true;send();
+};
+function backup(){
+ if(!current)return;
+ const lines=['Основы права · 9 класс · резервная копия для сверки','Код '+sessionCode+' · вариант '+current.variant];
+ current.tasks.forEach((q,i)=>{lines.push('','№ '+(i+1)+' '+q.title);if(q.rows)q.rows.forEach(r=>lines.push(r.text+' → '+(current.answers[r.id]||'—')));else lines.push(current.answers['q'+(i+1)]||'—','Заблокировано вставок: '+current.counts[i-3]);});
+ const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=element('a');a.href=url;a.download='SOR9_'+sessionCode+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+document.querySelectorAll('.backup').forEach(b=>b.onclick=backup);
+$('exit').onclick=()=>location.reload();
+window.addEventListener('online',()=>{if(current&&!$('exam').hidden)send();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&current?.dirty&&!$('exam').hidden)send();});
+</script></body></html>
